@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: invilove-store
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: SAFEPAY_ENV
+        value: sandbox
+      - key: INVITATION_PRICE_PKR
+        value: "1500"
+      - key: BASE_URL
+        sync: false
+      - key: SAFEPAY_SECRET_KEY
+        sync: false
+      - key: SAFEPAY_PUBLIC_KEY
+        sync: false

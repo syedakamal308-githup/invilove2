@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InviLove — The Art of Inviting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div class="intro-screen" id="introScreen" aria-label="InviLove grand entrance">
+  <div class="intro-shade"></div>
+  <div class="intro-top"><span>✦</span> INVILOVE <small>THE ART OF INVITING</small></div>
+  <div class="door-left" aria-hidden="true"><span class="door-ornament">✥</span><span class="door-handle">◈</span></div>
+  <div class="door-right" aria-hidden="true"><span class="door-ornament">✥</span><span class="door-handle">◈</span></div>
+  <div class="lock-prompt"><div class="lock-aura"></div><button class="unlock-button" id="openEnvelope" aria-label="Unlock the royal doors"><span class="lock-icon">♕</span><span>UNLOCK THE CELEBRATION</span><small>TOUCH THE GOLDEN LOCK</small></button></div>
+  <div class="intro-bottom">✧ WEDDINGS · MILESTONES · GATHERINGS · MOMENTS THAT MATTER ✧</div>
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle welcome music">♫ <span>Sound off</span></button>
+</div>
+
+<div class="site" id="site">
+<header class="nav">
+ <a class="brand" href="#home"><span class="brand-mark">IL</span><span>InviLove<small>THE ART OF INVITING</small></span></a>
+ <nav><a href="#events">Occasions</a><a href="#themes">Themes</a><a href="#create">Create</a></nav>
+ <button class="cart-button" id="cartOpen">♡ My Cart <span id="cartCount">0</span></button>
+</header>
+<main>
+<section class="occasion-page" id="occasionPage" aria-live="polite">
+ <button class="back-events" id="backEvents">← BACK TO ALL OCCASIONS</button>
+ <div class="occasion-page-art"><div class="occasion-page-glow"></div><div class="occasion-page-content"><div class="eyebrow" id="pageLabel">PAKISTANI WEDDING COLLECTION</div><div class="page-flower" id="pageFlower">✿</div><h1 id="pageTitle">Dholki</h1><p id="pageDescription"></p><div class="page-palette" id="pagePalette"></div><div class="page-actions"><button class="gold-btn" id="pageCreate">Create invitation <span>↗</span></button><button class="outline-btn" id="pageThemes">Explore themes</button></div></div><div class="page-details" id="pageDetails"></div></div>
+</section>
+<section class="hero" id="home">
+ <div class="hero-overlay"></div><div class="hero-content">
+  <div class="eyebrow">✦ THE ART OF CELEBRATING BEAUTIFULLY ✦</div>
+  <h1>Some moments<br>deserve to be<br><em>unforgettable.</em></h1>
+  <p>Exceptional digital invitations for every celebration. Discover your style, make it personal, and invite with love.</p>
+  <div class="hero-buttons"><a class="gold-btn" href="#events">Explore occasions <span>↗</span></a><a class="outline-btn" href="#themes">Explore themes</a></div>
+ </div>
+ <div class="hero-caption"><span>01</span><i></i> A MORE BEAUTIFUL WAY TO INVITE</div>
+</section>
+
+<section class="welcome-strip"><span>✧</span><p>From the first dholki beat to the final farewell — <em>celebrate every chapter in your own style.</em></p><span>✧</span></section>
+
+<section class="section events-section" id="events">
+ <div class="section-heading"><div class="eyebrow">THE CELEBRATION COLLECTION</div><h2>Choose your <em>occasion.</em></h2><p>Every event opens a world of matching colours, details and invitation styles.</p></div>
+ <div class="event-grid" id="eventGrid"></div>
+</section>
+
+<section class="theme-section" id="themes">
+ <div class="section section-inner">
+  <div class="section-heading light"><div class="eyebrow">CURATED WITH CULTURE & CHARACTER</div><h2>Themes that feel like <em>you.</em></h2><p>Choose a visual world for your celebration. Your invitation preview changes with every selection.</p></div>
+  <div class="theme-grid" id="themeGrid"></div>
+ </div>
+</section>
+
+<section class="section create-section" id="create">
+ <div class="section-heading"><div class="eyebrow">YOUR MOMENT, YOUR MASTERPIECE</div><h2>Create your <em>invitation card.</em></h2><p>Choose an event, add your details and see your invitation come to life.</p></div>
+ <div class="create-layout">
+  <form class="create-form" id="createForm">
+   <div class="form-title"><span>01</span> YOUR EVENT DETAILS</div>
+   <label>Occasion<select id="occasion"></select></label>
+   <div class="two"><label>Celebrant / Bride name<input id="personOne" placeholder="Enter name (optional)"></label><label>Groom / Co-host name<input id="personTwo" placeholder="Enter name (optional)"></label></div>
+   <label>Event heading<input id="heading" placeholder="e.g. A night of celebration"></label>
+   <div class="two"><label>Date<input type="date" id="date"></label><label>Time<input type="time" id="time"></label></div>
+   <label>Venue & address<input id="venue" placeholder="Add venue details"></label>
+   <div class="two"><label>Hosted by<input id="host" placeholder="Family / host name"></label><label>Dress code<input id="dress" placeholder="Traditional, formal..."></label></div>
+   <label>Your invitation message<textarea id="message" rows="3" placeholder="Write a warm message for your guests..."></textarea></label>
+   <div class="form-title extra"><span>02</span> PERSONALISE THE LOOK</div>
+   <label>Decoration<select id="decoration"><option>Fresh floral arrangement</option><option>Genda phool strings</option><option>White flowers & ubtan</option><option>Roses & tulips</option><option>Golden stage & roses</option><option>White floral walima stage</option><option>Candlelight & lanterns</option><option>Royal arches & drapes</option></select></label>
+   <label>Invitation theme<select id="themeSelect"></select></label>
+   <button class="gold-btn full" type="submit">Create invitation preview <span>↗</span></button>
+  </form>
+  <div class="preview-column">
+   <div class="preview-head"><span>LIVE PREVIEW</span><span>✦ PERSONALISE YOUR CARD</span></div>
+   <article class="invite-preview theme-dholki" id="invitePreview">
+    <div class="preview-frame"><div class="preview-flower" id="previewFlower">✿</div><div class="preview-eyebrow" id="previewOccasion">YOU ARE CORDIALLY INVITED</div><h3 id="previewHeading">A Celebration<br>to Remember</h3><div class="preview-names" id="previewNames"></div><div class="preview-line">✧ ───── ✧</div><p id="previewMessage">Join us for a beautiful celebration filled with love, laughter and cherished memories.</p><div class="preview-date" id="previewDate">DATE & TIME TO BE ANNOUNCED</div><div class="preview-venue" id="previewVenue">YOUR CELEBRATION VENUE</div><div class="preview-host" id="previewHost"></div><div class="preview-decoration" id="previewDecoration">✿ FRESH FLORAL ARRANGEMENT ✿</div></div>
+   </article>
+   <div class="preview-actions"><button class="outline-btn" type="button" id="addCart">＋ Add to Cart</button><button class="gold-btn" type="button" id="createCard">Create Invitation Card ↗</button></div>
+   <p class="tiny-note">Your names stay blank until you enter them. This is a front-end preview demo.</p>
+  </div>
+ </div>
+</section>
+<section class="closing"><div class="eyebrow">LET THE CELEBRATION BEGIN</div><h2>Make it personal.<br><em>Make it InviLove.</em></h2><a class="gold-btn" href="#create">Create your invitation <span>↗</span></a></section>
+</main>
+<footer><a class="brand" href="#home"><span class="brand-mark">IL</span><span>InviLove<small>THE ART OF INVITING</small></span></a><span>EVERY OCCASION, WRAPPED IN LOVE.</span><span>© 2026 INVILOVE</span></footer>
+</div>
+
+<div class="event-modal" id="eventModal"><div class="event-modal-box"><button class="close" id="closeEvent">×</button><div class="eyebrow">EXPLORE THIS CELEBRATION</div><div class="modal-flower" id="modalFlower">✿</div><h2 id="modalTitle">Dholki</h2><p id="modalDesc"></p><div class="modal-theme" id="modalTheme"></div><div class="modal-list" id="modalList"></div><button class="gold-btn" id="useEvent">Use this event <span>↗</span></button></div></div>
+
+<div class="cart-drawer" id="cartDrawer"><div class="drawer-head"><div><span class="eyebrow">YOUR COLLECTION</span><h2>My <em>Cart</em></h2></div><button class="close" id="closeCart">×</button></div><div id="cartItems" class="cart-items"><p class="empty-cart">Your invitation cart is empty.<br>Choose an occasion and add your card.</p></div><div class="drawer-foot"><div class="cart-total"><span>Total · PKR</span><b id="cartTotal">0</b></div><button class="gold-btn full" id="checkoutOpen">Proceed to checkout <span>↗</span></button><button class="outline-btn full" id="continueCreate">Continue creating</button></div></div>
+<div class="checkout-modal" id="checkoutModal"><div class="checkout-box"><button class="close" id="checkoutClose" aria-label="Close">×</button><div class="eyebrow">A BEAUTIFUL BEGINNING</div><h2>Secure your <em>invitation.</em></h2><p class="checkout-copy">Secure hosted checkout powered by Safepay. Your card details are entered only on Safepay's secure payment page.</p><div class="checkout-price">Price per invitation: <b id="unitPrice">PKR 1,500</b></div><label>Your name<input id="buyerName" placeholder="Full name" autocomplete="name"></label><label>Email address<input id="buyerEmail" type="email" placeholder="you@example.com" autocomplete="email"></label><label>Phone number <small>(optional)</small><input id="buyerPhone" type="tel" placeholder="+92 3XX XXXXXXX" autocomplete="tel"></label><label>Delivery preference<select id="delivery"><option>Digital invitation link</option><option>Downloadable invitation card</option></select></label><p class="checkout-price">Order total: <b id="checkoutTotal">PKR 0</b></p><button class="gold-btn full" id="placeOrder">Pay securely with Safepay ↗</button><p class="tiny-note">Payments are processed by Safepay. In live mode, merchant approval and live API keys are required.</p></div></div><div class="toast" id="toast">Added to your cart ✦</div>
+<script src="script.js"></script>
+</body></html>
+<button onclick="generateInvitationMessage()">
+  ✨ Generate with AI
+</button>
